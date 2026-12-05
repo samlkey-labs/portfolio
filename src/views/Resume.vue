@@ -374,7 +374,7 @@ export default {
   },
   methods: {
     openCV() {
-      window.open("/files/CV.pdf");
+      window.open("/files/Sam_Key_CV.pdf");
     },
     _initScrollbar() {
       const thumb = this.$refs.scrollThumb;
