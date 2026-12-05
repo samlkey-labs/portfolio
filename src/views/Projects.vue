@@ -64,7 +64,7 @@
                 <div class="proj-card-img-wrap">
                   <img
                     :src="isMobile ? project.mobileImage : project.image"
-                    :alt="project.title"
+                    :alt="`Screenshot of ${project.title}`"
                     class="proj-card-img"
                   />
                 </div>
@@ -157,8 +157,8 @@ export default {
           title: "Wordle Clone App",
           description:
             "A faithful recreation of the viral word-guessing game built with React. Includes full game logic, colour-coded feedback, and keyboard support.",
-          image: require("@/assets/img-desktop/WordleCap.png"),
-          mobileImage: require("@/assets/img-mobile/WordleCap.png"),
+          image: require("@/assets/img-desktop/WordleCap.webp"),
+          mobileImage: require("@/assets/img-mobile/WordleCap.webp"),
           tags: ["React", "JavaScript"],
           liveHref: "https://samlkey.github.io/Wordle-Clone/",
           githubHref: "https://github.com/samlkey-labs/wordle-clone",
@@ -168,19 +168,19 @@ export default {
           title: "OSRS Combat Level Guesser",
           description:
             "A higher/lower guessing game built around Old School RuneScape monsters, with a React frontend, Express.js backend, and live OSRS wiki data.",
-          image: require("@/assets/img-desktop/gameScreenshot.png"),
-          mobileImage: require("@/assets/img-mobile/mobhighlow_mobile.png"),
+          image: require("@/assets/img-desktop/gameScreenshot.webp"),
+          mobileImage: require("@/assets/img-mobile/mobhighlow_mobile.webp"),
           tags: ["React", "Express.js", "JavaScript"],
           liveHref: "https://samlkey-labs.github.io/mob-high-low/",
           githubHref: "https://github.com/samlkey-labs/mob-high-low",
-          displayUrl: "samlkey.github.io/MobHighLow",
+          displayUrl: "samlkey-labs.github.io/mob-high-low",
         },
         {
           title: "Vinyl Collection",
           description:
             "A full-stack web app for cataloguing and managing vinyl record collections, built with Blazor and .NET.",
-          image: require("@/assets/img-desktop/vinylscreenshot.png"),
-          mobileImage: require("@/assets/img-mobile/vinyl_mobile.png"),
+          image: require("@/assets/img-desktop/vinylscreenshot.webp"),
+          mobileImage: require("@/assets/img-mobile/vinyl_mobile.webp"),
           tags: ["Blazor", ".NET", "Entity Framework", "C#"],
           liveHref: "https://vinyl-collection.co.uk/",
           githubHref: "https://github.com/samlkey-labs/vinyl-collection",

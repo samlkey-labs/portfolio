@@ -1,7 +1,10 @@
 {
   "navigationFallback": {
     "rewrite": "/index.html",
-    "exclude": ["/images/*", "/css/*", "/js/*", "/favicon.ico"]
+    "exclude": ["/images/*", "/css/*", "/js/*", "/favicon.ico", "/robots.txt", "/sitemap.xml", "/og-image.png", "/files/*"]
+  },
+  "globalHeaders": {
+    "Strict-Transport-Security": "max-age=31536000; includeSubDomains"
   },
   "platform": {
     "apiRuntime": "node:22"

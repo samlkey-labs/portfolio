@@ -298,7 +298,7 @@
           </h2>
           <p class="profile-text">
             A selection of personal and open-source projects can be found at
-            <a href="/projects" class="resume-link">samkey.site/projects</a> —
+            <a href="/projects" class="resume-link">samkey.uk/projects</a> —
             spanning full-stack web apps, security tooling, and infrastructure
             automation. Want to know more?
             <a href="mailto:samkey726@gmail.com" class="resume-link"
