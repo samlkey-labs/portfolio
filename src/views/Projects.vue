@@ -204,7 +204,7 @@ export default {
   mounted() {
     this.revealed = true;
     this._mql = window.matchMedia(
-      "(max-width: 800px), (orientation: portrait)",
+      "(max-width: 800px)",
     );
     this.isMobile = this._mql.matches;
     this._mqlHandler = (e) => {
