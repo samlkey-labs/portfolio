@@ -9,7 +9,7 @@ const routes = [
     path: '/',
     name: 'home',
     component: Landing,
-    meta: { transition: 'slide-left', hideOverflow: true, title: 'Sam Key | Full Stack Developer' }
+    meta: { hideOverflow: true, title: 'Sam Key | Software engineer' }
   },
   {
     path: "/projects",

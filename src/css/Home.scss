@@ -2,48 +2,37 @@
 
 .home {
     display: flex;
-    height: 100vh;
-    min-height: 100vh;
+    height: 100dvh;
+    min-height: 100dvh;
     justify-content: center;
     align-items: center;
     position: relative;
-    /* Own background — covers the topographic pattern on this section */
+    /* Own background for the hero */
     background: var(--second-colour);
     overflow: hidden;
 
-    /* Wave line colour — very faint so hero content stays dominant */
-    color: rgba(255, 255, 255, 0.07);
-
-    /* Radial accent glow */
-    &::before {
-        content: '';
-        position: absolute;
-        inset: 0;
-        background:
-            radial-gradient(ellipse 70% 55% at 50% 50%, rgba(79, 111, 191, 0.2) 0%, transparent 70%),
-            radial-gradient(ellipse 40% 35% at 20% 80%, rgba(79, 111, 191, 0.1) 0%, transparent 60%);
-        pointer-events: none;
-    }
+    /* Contour line colour, faint so the text stays on calm ground */
+    color: var(--contour);
 }
 
+/* Text sits left, in the same column edge as the sections below */
 .hero {
-    position: relative; /* above the ::before glow */
+    position: relative;
     z-index: 1;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 1.3rem;
-    max-width: 820px;
-    width: 100%;
-    padding: 0 2.5rem;
-    animation: hero-enter 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+    align-items: flex-start;
+    text-align: left;
+    width: 88vw;
+    max-width: 1300px;
+    margin-top: -48px; /* optical centre, a little above the true middle */
+    animation: hero-enter var(--enter) var(--ease) both;
 }
 
 @keyframes hero-enter {
     from {
         opacity: 0;
-        transform: translateY(28px);
+        transform: translateY(8px);
     }
     to {
         opacity: 1;
@@ -51,190 +40,111 @@
     }
 }
 
-/* Badge */
-.hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.4rem 1.1rem;
-    border: 1px solid rgba(127, 127, 127, 0.2);
-    border-radius: 100px;
-    font-size: 0.8rem;
-    letter-spacing: 0.04em;
-    color: var(--textfade-colour);
-    background: var(--indent-colour);
-    cursor: default;
-}
-
-.badge-dot {
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: #4ade80;
-    box-shadow: 0 0 8px #4ade80;
-    flex-shrink: 0;
-    animation: badge-pulse 2.2s ease-in-out infinite;
-}
-
-@keyframes badge-pulse {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.4; }
-}
-
-/* Name — padding fixes background-clip clipping on ascenders */
 .hero-name {
     margin: 0;
-    padding: 0.05em 0.15em;
-    font-size: clamp(4rem, 10vw, 7.5rem);
-    font-family: 'ClashDisplay-Bold', 'ClashDisplay-Variable', sans-serif;
-    font-weight: 700;
-    line-height: 1.05;
-    background: linear-gradient(135deg, var(--text-colour) 25%, #4F6FBF 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-}
-
-/* Typewriter role */
-.hero-role {
-    margin: 0;
-    font-size: clamp(1.1rem, 2.8vw, 1.55rem);
-    color: var(--textfade-colour);
-    min-height: 1.8em;
-    font-weight: 300;
-}
-
-.hero-role-typed {
+    font-size: clamp(64px, 10vw, 128px);
+    font-family: var(--font-display);
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
     color: var(--text-colour);
-    font-weight: 600;
 }
 
-.hero-cursor {
-    color: #4F6FBF;
-    animation: cursor-blink 1s step-end infinite;
+.hero-role {
+    margin: 24px 0 0;
+    font-family: var(--font-body);
+    font-size: 20px;
+    color: var(--textaccent-colour);
 }
 
-@keyframes cursor-blink {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0; }
-}
-
-/* Description */
 .hero-desc {
-    margin: 0;
-    font-size: clamp(0.95rem, 2vw, 1.1rem);
-    line-height: 1.75;
+    margin: 16px 0 0;
+    font-size: 20px;
+    line-height: 1.6;
     color: var(--textfade-colour);
-    max-width: 580px;
-    font-weight: 300;
+    max-width: 34ch;
+    font-weight: 400;
 }
 
-/* CTAs */
 .hero-ctas {
     display: flex;
-    gap: 1rem;
+    gap: 12px;
     flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 0.4rem;
+    margin-top: 40px;
+}
+
+%cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
+    border-radius: 10px;
+    font-size: 16px;
+    font-family: var(--font-display);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), opacity var(--fast) var(--ease), transform var(--fast) var(--ease);
+
+    &:active {
+        transform: scale(0.98);
+    }
+
+    &:focus-visible {
+        outline: 2px solid var(--textaccent-colour);
+        outline-offset: 2px;
+    }
 }
 
 .cta-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.85rem 2rem;
+    @extend %cta;
     background: var(--text-colour);
     color: var(--main-colour);
     border: none;
-    border-radius: 10px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    font-family: inherit;
 
     svg {
-        width: 17px;
-        height: 17px;
+        width: 16px;
+        height: 16px;
     }
 
     &:hover {
-        opacity: 0.82;
-        transform: translateY(-2px);
+        opacity: 0.88;
     }
 }
 
 .cta-secondary {
-    display: inline-flex;
-    align-items: center;
-    padding: 0.85rem 2rem;
+    @extend %cta;
     background: transparent;
     color: var(--text-colour);
-    border: 1px solid rgba(127, 127, 127, 0.3);
-    border-radius: 10px;
-    font-size: 1rem;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
-    font-family: inherit;
+    border: 1px solid var(--secondary-colour);
 
     &:hover {
-        background: rgba(127, 127, 127, 0.08);
-        border-color: rgba(127, 127, 127, 0.55);
-        transform: translateY(-2px);
-    }
-}
-
-/* Social links */
-.hero-socials {
-    display: flex;
-    gap: 0.75rem;
-    margin-top: 0.3rem;
-
-    a {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        width: 44px;
-        height: 44px;
-        border-radius: 10px;
-        border: 1px solid rgba(127, 127, 127, 0.2);
-        color: var(--textfade-colour);
         background: var(--indent-colour);
-        text-decoration: none;
-        transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
-
-        svg {
-            width: 19px;
-            height: 19px;
-            fill: currentColor;
-        }
-
-        &:hover {
-            color: var(--text-colour);
-            border-color: rgba(127, 127, 127, 0.5);
-            background: rgba(127, 127, 127, 0.08);
-            transform: translateY(-2px);
-        }
-
-        &:focus-visible {
-            outline: 2px solid #4F6FBF;
-            outline-offset: 2px;
-        }
+        border-color: var(--textmuted-colour);
     }
 }
 
 /* Mobile */
 @include mobile {
     .hero {
-        gap: 1rem;
-        padding: 0 1.5rem;
+        width: auto;
+        padding: 0 24px;
+        margin-top: 0;
+    }
+
+    .hero-name {
+        font-size: 56px;
+    }
+
+    .hero-desc {
+        font-size: 17px;
     }
 
     .hero-ctas {
         flex-direction: column;
         width: 100%;
-        max-width: 300px;
+        max-width: 320px;
+        margin-top: 32px;
 
         .cta-primary,
         .cta-secondary {
@@ -245,7 +155,5 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .hero            { animation: none; }
-    .badge-dot       { animation: none; }
-    .hero-cursor     { animation: none; }
+    .hero { animation: none; }
 }

@@ -2,11 +2,9 @@
   <div id="languageScroll" name="scroll">
     <div class="experience-wrapper">
       <div class="exp-header">
-        <span class="exp-eyebrow">Career &amp; Education</span>
         <h1 class="exp-title">Experience</h1>
-        <div class="exp-divider"></div>
         <p class="exp-subtitle">
-          A timeline of my professional experience and academic background.
+          Work and study, newest first
         </p>
       </div>
 
@@ -19,7 +17,7 @@
             item.type === 'marker' ? 'tl-marker' : 'tl-item',
             { 'tl-visible': revealed },
           ]"
-          :style="{ transitionDelay: i * 0.13 + 's' }"
+          :style="{ transitionDelay: i * 0.05 + 's' }"
         >
           <!-- Education section marker -->
           <template v-if="item.type === 'marker'">
@@ -88,9 +86,9 @@ export default {
           year: "2025",
           org: "Anglian Water",
           role: "Software Engineer",
-          desc: "Built and maintained enterprise-scale applications supporting critical infrastructure operations across one of the UK's largest water utilities, with a focus on system reliability, performance, and cross-team collaboration.",
+          desc: "Built and maintained enterprise-scale applications supporting critical infrastructure operations across one of the UK’s largest water utilities, with a focus on system reliability, performance, and cross-team collaboration.",
           shortDesc:
-            "Enterprise apps for one of the UK's largest water utilities.",
+            "Enterprise apps for one of the UK’s largest water utilities.",
         },
         {
           type: "work",

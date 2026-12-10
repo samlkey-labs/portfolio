@@ -4,10 +4,9 @@
 
             <!-- Left: Enhanced text panel -->
             <div class="left-flex">
-                <span class="about-eyebrow">About Me</span>
-                <h1 class="aboutMeTitle">Software<br>Engineer</h1>
+                <h1 class="aboutMeTitle">Software<br>engineer</h1>
                 <p class="left-content">
-                    Full-stack developer with a passion for building performant, secure web systems using modern frameworks and cloud technologies.
+                    Full-stack developer building fast, secure web systems on .NET, React and Azure, with a security-first habit from a postgraduate diploma in cyber security
                 </p>
                 <div class="skill-tags">
                     <span class="tag" v-for="tag in tags" :key="tag">{{ tag }}</span>
@@ -16,15 +15,10 @@
 
             <!-- Right: Terminal console -->
             <div class="terminal-wrapper">
-                <div class="terminal" role="img" aria-label="Terminal showing cat aboutme command output">
+                <div class="terminal" role="img" aria-label="Terminal showing the output of type aboutme.txt">
                     <div class="terminal-header">
-                        <div class="terminal-dots">
-                            <span class="dot dot--red"></span>
-                            <span class="dot dot--yellow"></span>
-                            <span class="dot dot--green"></span>
-                        </div>
-                        <span class="terminal-title">cmd.exe</span>
-                        <div class="terminal-header-spacer"></div>
+                        <span class="terminal-title">C:\Windows\system32\cmd.exe</span>
+                        <span class="terminal-controls" aria-hidden="true">&#8211;&nbsp;&nbsp;&#9633;&nbsp;&nbsp;&#10005;</span>
                     </div>
                     <div class="terminal-body" ref="terminalBody">
                         <!-- Typing line -->
@@ -76,7 +70,7 @@ export default {
 
     data() {
         return {
-            fullCommand: "cat aboutme",
+            fullCommand: "type aboutme.txt",
             displayedCommand: "",
             showInputCursor: true,
             outputStarted: false,
@@ -88,7 +82,7 @@ export default {
             outputLines: [
                 { type: "blank" },
                 { type: "divider", text: "─────────────────────────────" },
-                { type: "header",  text: "  Sam Key — Software Engineer" },
+                { type: "header",  text: "  Sam Key, Software Engineer" },
                 { type: "divider", text: "─────────────────────────────" },
                 { type: "blank" },
                 { type: "field", key: "Role    ", value: "Full-Stack Developer" },
@@ -96,7 +90,7 @@ export default {
                 { type: "field", key: "Stack   ", value: "React · Blazor · .NET · C#" },
                 { type: "field", key: "Cloud   ", value: "Docker · Azure" },
                 { type: "blank" },
-                { type: "field", key: "Status  ", value: "Open to opportunities ✓" },
+                { type: "field", key: "Status  ", value: "Open to opportunities" },
                 { type: "blank" },
             ],
         };

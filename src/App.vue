@@ -11,38 +11,26 @@
   import { useRouter } from 'vue-router'
   import { onMounted } from 'vue'
   import Header from './components/Header.vue'
-  import { BANNER_CONTENT } from './static/constants'
+  import { BANNER_CONTENT, CAT_ASCII } from './static/constants'
 
   export default {
     name: 'App',
     data() {
       return {
-        mode: localStorage.getItem('theme')
+        mode: localStorage.getItem('theme') || 'dark'
       }
     },
     components: {
       Header
     },
     methods: {
-      showConsoleBanner : async function(){
-        let ascii = await import('raw-loader!./static/cat.txt').then(
-          m => m.default
-        )
-        console.log(ascii + BANNER_CONTENT);
-      },
       toggle () {
-        if (this.mode === "dark"){
-          this.mode = "light"
-          localStorage.setItem('theme', 'light')
-        }
-        else{
-          this.mode = "dark"
-          localStorage.setItem('theme', 'dark')
-        }
+        this.mode = this.mode === 'dark' ? 'light' : 'dark'
+        localStorage.setItem('theme', this.mode)
       }
     },
     mounted(){ 
-      this.showConsoleBanner(); 
+      console.log(CAT_ASCII + BANNER_CONTENT);
       window.scrollTo(0, 0);
     },
     setup(){
@@ -59,17 +47,6 @@
           });
         })
       })
-    },
-    created() {
-      if (!localStorage.getItem('theme')){
-        localStorage.setItem('theme', 'dark');
-
-        // Optional: only reload if you actually need it (e.g., if theme affects initial render)
-        if (!sessionStorage.getItem('theme')) {
-          sessionStorage.setItem('theme-initialized', 'true');
-          this.toggle();
-        }
-      }
     }
   }
 </script>

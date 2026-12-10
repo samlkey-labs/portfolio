@@ -6,21 +6,18 @@
     <Transition name="panel">
         <div v-if="visible" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Navigation menu">
             <nav class="modal-nav">
-                <a class="modal-link" @click="hrefChange('/')">
-                    <span class="modal-link-num">01</span>
+                <RouterLink class="modal-link" to="/" @click="goHome">
                     <span class="modal-link-text">Home</span>
                     <svg class="modal-link-arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
-                </a>
-                <a class="modal-link" @click="hrefChange('/projects')">
-                    <span class="modal-link-num">02</span>
+                </RouterLink>
+                <RouterLink class="modal-link" to="/projects" @click="close">
                     <span class="modal-link-text">My Projects</span>
                     <svg class="modal-link-arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
-                </a>
-                <a class="modal-link" @click="hrefChange('/resume')">
-                    <span class="modal-link-num">03</span>
+                </RouterLink>
+                <RouterLink class="modal-link" to="/resume" @click="close">
                     <span class="modal-link-text">My Resume</span>
                     <svg class="modal-link-arrow" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z" clip-rule="evenodd"/></svg>
-                </a>
+                </RouterLink>
             </nav>
 
             <div class="modal-divider"></div>
@@ -49,7 +46,13 @@ import { defineProps, defineEmits, watch, onUnmounted } from 'vue'
 const props = defineProps({ visible: Boolean })
 const emit = defineEmits(['close'])
 
-const hrefChange = (loc) => { window.location.href = loc; }
+const close = () => emit('close')
+
+// on the landing page "/" is already the route, so also page back to the hero
+const goHome = () => {
+    close()
+    window.dispatchEvent(new CustomEvent('portfolio-navigate', { detail: { index: 0 } }))
+}
 
 const isMobile = () => window.innerWidth <= 768
 
@@ -75,9 +78,6 @@ watch(() => props.visible, (newVal) => {
 })
 
 onUnmounted(() => { enableScroll() })
-
-// eslint-disable-next-line no-unused-vars
-function close() { emit('close') }
 </script>
 
 <style src="../css/Modal.scss" lang="scss" />

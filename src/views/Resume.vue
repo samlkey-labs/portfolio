@@ -12,12 +12,11 @@
     <section class="resume-hero">
       <div class="resume-hero-inner">
         <div class="resume-hero-text">
-          <span class="resume-eyebrow">Curriculum Vitae</span>
           <h1 class="resume-name">Sam Key</h1>
-          <p class="resume-role">Software Engineer &amp; Security Specialist</p>
+          <p class="resume-role">Software engineer and security specialist</p>
           <p class="resume-tagline">
             Full-stack developer with expertise in enterprise systems, cyber
-            security, and cloud infrastructure. Based in North Lincolnshire, UK.
+            security and cloud infrastructure, based in North Lincolnshire, UK
           </p>
         </div>
         <div class="resume-hero-actions">
@@ -41,7 +40,7 @@
             </svg>
             Download CV
           </button>
-          <a href="/" class="resume-back-btn" aria-label="Back to portfolio">
+          <RouterLink to="/" class="resume-back-btn" aria-label="Back to portfolio">
             <svg
               xmlns="http://www.w3.org/2000/svg"
               viewBox="0 0 20 20"
@@ -55,7 +54,7 @@
               />
             </svg>
             Portfolio
-          </a>
+          </RouterLink>
         </div>
       </div>
     </section>
@@ -168,11 +167,11 @@
             <span class="section-label">Profile</span>
           </h2>
           <p class="profile-text">
-            Passionate Software Engineer with expertise in full-stack
-            development, cyber security, and server management. Experienced in
-            enterprise-scale C# / .NET systems, modern web frameworks, and
+            Software engineer working across full-stack
+            development, cyber security and server management. Experienced in
+            enterprise-scale C# and .NET systems, modern web frameworks and
             security-first engineering principles. Demonstrated ability to lead
-            technical initiatives, optimise performance, and deliver robust
+            technical initiatives, optimise performance, and deliver reliable
             solutions under pressure.
           </p>
         </section>
@@ -186,11 +185,11 @@
           <div class="resume-card">
             <div class="card-header">
               <div class="card-header-left">
-                <span class="card-year">2025 – Present</span>
+                <span class="card-year">2025 to present</span>
                 <h3 class="card-org">Anglian Water</h3>
                 <span class="card-role">Software Engineer</span>
               </div>
-              <span class="card-badge card-badge--work">Full-time</span>
+              <span class="card-badge">Full-time</span>
             </div>
             <ul class="card-bullets">
               <li>
@@ -229,11 +228,11 @@
           <div class="resume-card">
             <div class="card-header">
               <div class="card-header-left">
-                <span class="card-year">2023 - 2025</span>
+                <span class="card-year">2023 to 2025</span>
                 <h3 class="card-org">Advantage Finance</h3>
                 <span class="card-role">Software Developer</span>
               </div>
-              <span class="card-badge card-badge--work">Full-time</span>
+              <span class="card-badge">Full-time</span>
             </div>
             <ul class="card-bullets">
               <li>
@@ -263,7 +262,7 @@
           <div class="resume-card">
             <div class="card-header">
               <div class="card-header-left">
-                <span class="card-year">2021 – 2022</span>
+                <span class="card-year">2021 to 2022</span>
                 <h3 class="card-org">Sheffield Hallam University</h3>
                 <span class="card-role">PgDip Cyber Security</span>
               </div>
@@ -278,7 +277,7 @@
           <div class="resume-card">
             <div class="card-header">
               <div class="card-header-left">
-                <span class="card-year">2018 – 2021</span>
+                <span class="card-year">2018 to 2021</span>
                 <h3 class="card-org">Sheffield Hallam University</h3>
                 <span class="card-role">BSc (Hons) Computer Science</span>
               </div>
@@ -298,11 +297,11 @@
           </h2>
           <p class="profile-text">
             A selection of personal and open-source projects can be found at
-            <a href="/projects" class="resume-link">samkey.uk/projects</a> —
-            spanning full-stack web apps, security tooling, and infrastructure
-            automation. Want to know more?
+            <RouterLink to="/projects" class="resume-link">samkey.uk/projects</RouterLink>,
+            covering full-stack web apps, security tooling and infrastructure
+            automation. Questions about any of them?
             <a href="mailto:samkey726@gmail.com" class="resume-link"
-              >Let's chat.</a
+              >Email me</a
             >
           </p>
         </section>
