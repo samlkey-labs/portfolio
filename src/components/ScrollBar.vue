@@ -7,6 +7,8 @@ const inField = (e) => e.target.closest?.('input, textarea, select');
 
 export default {
     name: 'ScrollBar',
+    // input handling only, nothing to draw
+    render: () => null,
     data() {
         return {
             pageIndex: 0,

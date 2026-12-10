@@ -34,7 +34,7 @@
                                 v-for="(line, i) in outputLines"
                                 :key="i"
                                 class="output-line"
-                                :class="[line.type, { visible: visibleLines > i }]"
+                                :class="{ visible: visibleLines > i }"
                             >
                                 <template v-if="line.type === 'blank'">&nbsp;</template>
                                 <template v-else-if="line.type === 'divider'">

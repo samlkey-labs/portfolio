@@ -36,6 +36,12 @@
         gap: 8px;
         padding: 88px 0 24px;
     }
+
+    // heading above the timeline, so the timeline gets the full width
+    @include portrait {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 48px;
+    }
 }
 
 .exp-header {
@@ -47,6 +53,10 @@
     @include mobile {
         position: static;
         margin-bottom: 4px;
+    }
+
+    @include portrait {
+        position: static;
     }
 }
 
@@ -317,9 +327,11 @@
 
 // ============================================
 // Compact layout for shorter viewports (e.g. 1920×1080)
-// The full-desc cards overflow 100vh at ~1080px height
+// The full-desc cards overflow 100vh at ~1080px height; in portrait the
+// heading sits above the timeline, so the cut-off is taller
 // ============================================
-@media (max-height: 1100px) and (min-width: 801px) {
+@media (max-height: 1100px) and (min-width: 801px),
+       (max-height: 1400px) and (min-width: 801px) and (orientation: portrait) {
     .experience-wrapper {
         gap: 56px;
     }
