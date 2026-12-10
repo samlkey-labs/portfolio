@@ -4,7 +4,7 @@
 // Section Container
 // ============================================
 .footer {
-    height: 100vh;
+    height: 100dvh;
     background-color: var(--second-colour);
     color: var(--text-colour);
     display: flex;
@@ -13,14 +13,14 @@
     overflow: hidden;
 
     @include mobile {
-        height: 100vh;
+        height: 100dvh;
         align-items: center;
     }
 }
 
 .footer-inner {
     width: 88vw;
-    max-width: 1360px;
+    max-width: 1300px;
     height: 72vh;
     display: flex;
     flex-direction: column;
@@ -29,7 +29,7 @@
     @include mobile {
         width: 90vw;
         height: auto;
-        gap: 3rem;
+        gap: 48px;
     }
 }
 
@@ -39,96 +39,58 @@
 .footer-cta {
     display: flex;
     flex-direction: column;
-    gap: 1.5rem;
-    padding-top: 2rem;
+    gap: 24px;
+    padding-top: 32px;
 
     @include mobile {
-        gap: 1rem;
+        gap: 16px;
         padding-top: 0;
     }
 }
 
-.footer-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    font-size: 0.75rem;
-    font-family: 'ClashDisplay-Semibold', 'ClashDisplay-Variable', sans-serif;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--textaccent-colour);
-
-    &::before {
-        content: '';
-        display: inline-block;
-        width: 7px;
-        height: 7px;
-        border-radius: 50%;
-        background: #4ade80;
-        box-shadow: 0 0 8px #4ade80;
-        animation: footer-pulse 2.2s ease-in-out infinite;
-    }
-}
-
-@keyframes footer-pulse {
-    0%, 100% { opacity: 1; }
-    50%       { opacity: 0.35; }
-}
-
 .footer-heading {
-    font-size: clamp(3rem, 6vw, 6rem);
-    font-family: 'ClashDisplay-Bold', 'ClashDisplay-Variable', sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.03em;
+    font-size: clamp(48px, 6vw, 96px);
+    font-family: var(--font-display);
+    font-weight: 500;
+    letter-spacing: -0.02em;
     line-height: 1.05;
     margin: 0;
     color: var(--text-colour);
 
     @include mobile {
-        font-size: clamp(2.4rem, 9vw, 3.5rem);
+        font-size: clamp(36px, 9vw, 56px);
     }
 }
 
 .footer-cta-btn {
     display: inline-flex;
     align-items: center;
-    gap: 0.55rem;
-    padding: 0.85rem 2rem;
+    gap: 8px;
+    height: 48px;
+    padding: 0 24px;
     background: var(--text-colour);
     color: var(--main-colour);
     border-radius: 10px;
-    font-size: 1rem;
-    font-family: 'ClashDisplay-Semibold', 'ClashDisplay-Variable', sans-serif;
-    font-weight: 600;
+    font-size: 16px;
+    font-family: var(--font-display);
+    font-weight: 500;
     text-decoration: none;
     width: fit-content;
-    transition: opacity 0.2s ease, transform 0.2s ease;
-    letter-spacing: 0.02em;
 
     svg {
-        width: 17px;
-        height: 17px;
-        transition: transform 0.2s ease;
-    }
-
-    &:hover {
-        opacity: 0.82;
-        transform: translateY(-2px);
-
-        svg {
-            transform: translateX(3px);
-        }
+        width: 16px;
+        height: 16px;
     }
 
     &:focus-visible {
         outline: 2px solid var(--textaccent-colour);
-        outline-offset: 3px;
+        outline-offset: 2px;
     }
 
     @include mobile {
-        font-size: 0.9rem;
-        padding: 0.75rem 1.6rem;
+        font-size: 15px;
+        height: 44px;
+        padding: 0 20px;
     }
 }
 
@@ -138,21 +100,21 @@
 .footer-divider {
     width: 100%;
     height: 1px;
-    background: var(--secondary-colour);
-    margin-bottom: 1.75rem;
+    background: var(--hairline);
+    margin-bottom: 28px;
 }
 
 .footer-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-bottom: 2rem;
+    padding-bottom: 32px;
 
     @include mobile {
         flex-direction: column;
         align-items: flex-start;
-        gap: 1.5rem;
-        padding-bottom: 1rem;
+        gap: 24px;
+        padding-bottom: 16px;
     }
 }
 
@@ -162,21 +124,21 @@
 .footer-brand {
     display: flex;
     flex-direction: column;
-    gap: 0.2rem;
+    gap: 4px;
 }
 
 .footer-name {
-    font-size: 1rem;
-    font-family: 'ClashDisplay-Bold', 'ClashDisplay-Variable', sans-serif;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-size: 16px;
+    font-family: var(--font-display);
+    font-weight: 500;
     color: var(--text-colour);
 }
 
 .footer-copy {
-    font-size: 0.78rem;
-    color: var(--textfade-colour);
-    font-weight: 300;
+    font-family: var(--font-body);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    color: var(--textmuted-colour);
 }
 
 // ============================================
@@ -184,44 +146,27 @@
 // ============================================
 .footer-nav {
     display: flex;
-    gap: 2rem;
+    gap: 32px;
 
     @include mobile {
-        gap: 1.5rem;
+        gap: 24px;
     }
 }
 
 .footer-nav-link {
-    font-size: 0.88rem;
-    font-family: 'ClashDisplay-Medium', 'ClashDisplay-Variable', sans-serif;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 400;
     color: var(--textfade-colour);
     text-decoration: none;
-    transition: color 0.2s ease;
-    position: relative;
-
-    &::after {
-        content: '';
-        position: absolute;
-        bottom: -2px;
-        left: 0;
-        width: 0;
-        height: 1px;
-        background: var(--textaccent-colour);
-        transition: width 0.2s ease;
-    }
+    transition: color var(--fast) var(--ease);
 
     &:hover {
         color: var(--text-colour);
-
-        &::after {
-            width: 100%;
-        }
     }
 
     &:focus-visible {
         outline: 2px solid var(--textaccent-colour);
-        outline-offset: 3px;
+        outline-offset: 4px;
         border-radius: 2px;
     }
 }
@@ -231,7 +176,7 @@
 // ============================================
 .footer-socials {
     display: flex;
-    gap: 0.65rem;
+    gap: 8px;
 }
 
 .footer-social {
@@ -240,24 +185,21 @@
     justify-content: center;
     width: 40px;
     height: 40px;
-    border-radius: 9px;
-    border: 1px solid var(--secondary-colour);
-    background: var(--indent-colour);
+    border-radius: 10px;
+    border: 1px solid var(--hairline);
     color: var(--textfade-colour);
     text-decoration: none;
-    transition: color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
+    transition: color var(--fast) var(--ease), border-color var(--fast) var(--ease);
 
     svg {
-        width: 17px;
-        height: 17px;
+        width: 16px;
+        height: 16px;
         fill: currentColor;
     }
 
     &:hover {
         color: var(--text-colour);
-        border-color: rgba(127,127,127,0.5);
-        background: rgba(127,127,127,0.08);
-        transform: translateY(-2px);
+        border-color: var(--secondary-colour);
     }
 
     &:focus-visible {
@@ -267,88 +209,40 @@
 }
 
 // ============================================
-// Entrance animations
+// Entrance: one short fade and rise, small stagger from the template
 // ============================================
+.heading-line,
+.footer-cta-btn,
+.footer-divider,
+.anim-fade {
+    transition:
+        opacity var(--enter) var(--ease),
+        transform var(--enter) var(--ease),
+        background-color var(--fast) var(--ease);
 
-// Eyebrow — fade + slide up
-.footer-eyebrow {
-    opacity: 0;
-    transform: translateY(14px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
-
-    &.anim-in {
-        opacity: 1;
-        transform: translateY(0);
+    :root.js &:not(.anim-in) {
+        opacity: 0;
+        transform: translateY(8px);
     }
 }
 
-// Heading lines — clip reveal (text slides up out of overflow:hidden wrapper)
 .heading-line {
     display: block;
-    overflow: hidden;
-    line-height: 1.1;
-
-    & > span {
-        display: block;
-        transform: translateY(100%);
-        transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    &.anim-in > span {
-        transform: translateY(0);
-    }
 }
 
-// CTA button — fade + slide up
-.footer-cta-btn {
-    opacity: 0;
-    transform: translateY(16px);
-    // merge with existing hover transitions
-    transition: opacity 0.45s ease, transform 0.45s ease;
-
-    &.anim-in {
-        opacity: 1;
-        transform: translateY(0);
-    }
-
-    // keep hover working after entrance
-    &.anim-in:hover {
-        opacity: 0.82;
-        transform: translateY(-2px);
-    }
+.footer-cta-btn.anim-in:hover {
+    opacity: 0.88;
 }
 
-// Divider — scaleX sweep left → right
-.footer-divider {
-    transform-origin: left center;
-    transform: scaleX(0);
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
-
-    &.anim-in {
-        transform: scaleX(1);
-    }
-}
-
-// Bottom bar items — fade + slide up
-.anim-fade {
-    opacity: 0;
-    transform: translateY(12px);
-    transition: opacity 0.45s ease, transform 0.45s ease;
-
-    &.anim-in {
-        opacity: 1;
-        transform: translateY(0);
-    }
+.footer-cta-btn.anim-in:active {
+    transform: scale(0.98);
 }
 
 // ============================================
 // Reduced motion
 // ============================================
 @media (prefers-reduced-motion: reduce) {
-    .footer-eyebrow::before { animation: none; }
-
-    .footer-eyebrow,
-    .heading-line > span,
+    .heading-line,
     .footer-cta-btn,
     .footer-divider,
     .anim-fade {
@@ -357,9 +251,8 @@
         transform: none;
     }
 
-    .footer-cta-btn,
     .footer-social,
-    .footer-nav-link::after {
+    .footer-nav-link {
         transition: none;
     }
 }

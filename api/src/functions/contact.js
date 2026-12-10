@@ -1,26 +1,12 @@
 const { app } = require('@azure/functions');
 const { EmailClient } = require('@azure/communication-email');
-
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const LIMITS = { from: 254, subject: 60, message: 500 };
+const { validate, overLimit } = require('../contact-rules');
 
 let client;
 
 function getClient() {
     client ??= new EmailClient(process.env.ACS_CONNECTION_STRING);
     return client;
-}
-
-function validate(body) {
-    const from = typeof body.from === 'string' ? body.from.trim() : '';
-    const subject = typeof body.subject === 'string' ? body.subject.trim() : '';
-    const message = typeof body.message === 'string' ? body.message.trim() : '';
-
-    if (!EMAIL_PATTERN.test(from) || from.length > LIMITS.from) return { error: 'A valid email address is required.' };
-    if (!subject || subject.length > LIMITS.subject) return { error: `Subject must be 1-${LIMITS.subject} characters.` };
-    if (!message || message.length > LIMITS.message) return { error: `Message must be 1-${LIMITS.message} characters.` };
-
-    return { from, subject, message };
 }
 
 app.http('contact', {
@@ -35,13 +21,18 @@ app.http('contact', {
         }
 
         // Honeypot: real users never see or fill this field
-        if (body.website) {
+        if (body?.website) {
             return { status: 200, jsonBody: { ok: true } };
         }
 
         const result = validate(body);
         if (result.error) {
             return { status: 400, jsonBody: { error: result.error } };
+        }
+
+        const ip = (request.headers.get('x-forwarded-for') || 'unknown').split(',')[0].trim();
+        if (overLimit(ip)) {
+            return { status: 429, jsonBody: { error: 'Too many messages. Please try again later.' } };
         }
 
         try {

@@ -4,7 +4,7 @@
 // All rules scoped to the homepage component
 // ============================================
 #projectScroll {
-    height: 100vh;
+    height: 100dvh;
     background-color: var(--primary-colour);
     color: var(--text-colour);
     display: flex;
@@ -16,23 +16,23 @@
     // Wrapper
     // ============================================
     .proj-wrapper {
-        width: 90vw;
-        max-width: 1360px;
+        width: 88vw;
+        max-width: 1300px;
         display: flex;
         align-items: center;
         justify-content: center;
     }
 
     // ============================================
-    // Two-card grid
+    // Two-card grid: the primary card takes more room
     // ============================================
     .proj-grid {
         display: grid;
-        grid-template-columns: 1fr 1px 1fr;
+        grid-template-columns: 1.4fr 1px 1fr;
         gap: 0;
         width: 100%;
-        background: var(--indent-colour);
-        border: 1px solid var(--secondary-colour);
+        background: var(--main-colour);
+        border: 1px solid var(--hairline);
         border-radius: 16px;
         overflow: hidden;
 
@@ -46,7 +46,7 @@
     // Divider
     // ============================================
     .proj-divider {
-        background: var(--secondary-colour);
+        background: var(--hairline);
         width: 1px;
 
         @include mobile {
@@ -61,22 +61,16 @@
     .proj-card {
         position: relative;
         overflow: hidden;
-        padding: 4.5rem;
-        opacity: 0;
-        transform: translateY(20px);
-        transition: opacity 0.5s ease, transform 0.5s ease;
+        padding: 64px;
+        transition: opacity var(--enter) var(--ease), transform var(--enter) var(--ease);
 
-        &.is-visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        &:hover .proj-card-inner {
-            transform: translateY(-3px);
+        :root.js &:not(.is-visible) {
+            opacity: 0;
+            transform: translateY(8px);
         }
 
         @include mobile {
-            padding: 2rem 1.75rem;
+            padding: 32px 28px;
         }
     }
 
@@ -85,97 +79,41 @@
         z-index: 1;
         display: flex;
         flex-direction: column;
-        gap: 1.1rem;
-        transition: transform 0.3s ease;
-    }
-
-    // Primary card — subtle accent glow
-    .proj-card--primary {
-        background: linear-gradient(145deg, var(--indent-colour) 0%, transparent 60%);
-
-        &::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: radial-gradient(ellipse 80% 60% at 10% 10%, rgba(79, 111, 191, 0.08) 0%, transparent 70%);
-            pointer-events: none;
-        }
-    }
-
-    // Secondary card
-    .proj-card--secondary {
-        background: transparent;
+        gap: 16px;
     }
 
     // ============================================
-    // Decorative dot grid
-    // ============================================
-    .proj-card-deco {
-        position: absolute;
-        bottom: 2rem;
-        right: 2rem;
-        display: grid;
-        grid-template-columns: repeat(5, 1fr);
-        gap: 10px;
-        opacity: 0.2;
-        pointer-events: none;
-        z-index: 0;
-
-        @include mobile {
-            display: none;
-        }
-    }
-
-    .proj-deco-dot {
-        width: 4px;
-        height: 4px;
-        border-radius: 50%;
-        background: var(--textaccent-colour);
-    }
-
-    // ============================================
-    // Card Top (eyebrow + icon)
+    // Card Top (label + icon)
     // ============================================
     .proj-card-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        margin-bottom: 0.25rem;
-    }
-
-    .proj-eyebrow {
-        font-size: 0.72rem;
-        font-family: 'ClashDisplay-Semibold', 'ClashDisplay-Variable', sans-serif;
-        font-weight: 600;
-        letter-spacing: 0.2em;
-        text-transform: uppercase;
-        color: var(--textaccent-colour);
+        gap: 16px;
+        margin-bottom: 8px;
     }
 
     // ============================================
     // Icon
     // ============================================
     .proj-icon {
-        width: 42px;
-        height: 42px;
+        width: 40px;
+        height: 40px;
         border-radius: 10px;
-        border: 1px solid var(--secondary-colour);
-        background: var(--primary-colour);
+        border: 1px solid var(--hairline);
         display: flex;
         align-items: center;
         justify-content: center;
-        color: var(--textaccent-colour);
+        color: var(--textfade-colour);
         flex-shrink: 0;
 
         svg {
-            width: 20px;
-            height: 20px;
+            width: 18px;
+            height: 18px;
         }
 
         &--github svg {
-            width: 21px;
-            height: 21px;
-            fill: var(--text-colour);
+            fill: currentColor;
         }
     }
 
@@ -183,85 +121,50 @@
     // Typography
     // ============================================
     .proj-heading {
-        font-size: clamp(2rem, 3.5vw, 3rem);
-        font-family: 'ClashDisplay-Bold', 'ClashDisplay-Variable', sans-serif;
-        font-weight: 700;
-        letter-spacing: -0.03em;
+        font-size: clamp(36px, 3.5vw, 48px);
+        font-family: var(--font-display);
+        font-weight: 500;
+        letter-spacing: -0.02em;
         line-height: 1;
         margin: 0;
         color: var(--text-colour);
 
         @include mobile {
-            font-size: 1.9rem;
+            font-size: 32px;
         }
     }
 
     .proj-desc {
-        font-size: clamp(0.9rem, 1.2vw, 1rem);
-        line-height: 1.7;
+        font-size: 16px;
+        line-height: 1.6;
         color: var(--textfade-colour);
-        max-width: 36ch;
+        max-width: 40ch;
         margin: 0;
-        font-weight: 300;
+        font-weight: 400;
 
         @include mobile {
             max-width: 100%;
-            font-size: 0.88rem;
+            font-size: 15px;
         }
     }
 
     // ============================================
-    // Tech Tags
+    // Tech Tags: quiet mono text
     // ============================================
     .proj-tags {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.45rem;
-        margin-top: 0.15rem;
+        gap: 8px;
     }
 
     .proj-tag {
         display: inline-block;
-        padding: 0.25rem 0.65rem;
-        border-radius: 4px;
-        font-size: 0.74rem;
-        font-family: 'ClashDisplay-Medium', 'ClashDisplay-Variable', sans-serif;
-        font-weight: 500;
-        letter-spacing: 0.04em;
-        background: var(--primary-colour);
-        color: var(--textaccent-colour);
-        border: 1px solid var(--secondary-colour);
-        transition: border-color 0.2s ease, background 0.2s ease;
-
-        &:hover {
-            border-color: var(--textaccent-colour);
-            background: var(--indent-colour);
-        }
-    }
-
-    // ============================================
-    // Stats (GitHub card)
-    // ============================================
-    .proj-stats {
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-        margin-top: 0.15rem;
-    }
-
-    .proj-stat {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        font-size: 0.85rem;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-family: var(--font-body);
+        font-size: 13px;
         color: var(--textfade-colour);
-
-        svg {
-            width: 16px;
-            height: 16px;
-            fill: var(--textaccent-colour);
-            flex-shrink: 0;
-        }
+        border: 1px solid var(--hairline);
     }
 
     // ============================================
@@ -270,31 +173,37 @@
     .proj-btn-link {
         display: inline-block;
         text-decoration: none;
-        margin-top: 0.5rem;
+        margin-top: 8px;
+        width: fit-content;
     }
 
     .proj-btn {
         display: inline-flex;
         align-items: center;
-        gap: 0.5rem;
-        padding: 0.75rem 1.6rem;
-        border-radius: 8px;
-        font-size: 0.9rem;
-        font-family: 'ClashDisplay-Semibold', 'ClashDisplay-Variable', sans-serif;
-        font-weight: 600;
+        gap: 8px;
+        height: 44px;
+        padding: 0 20px;
+        border-radius: 10px;
+        font-size: 15px;
+        font-family: var(--font-display);
+        font-weight: 500;
         cursor: pointer;
-        transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-        letter-spacing: 0.02em;
-        margin-top: 0.5rem;
+        transition: opacity var(--fast) var(--ease), background-color var(--fast) var(--ease), border-color var(--fast) var(--ease), transform var(--fast) var(--ease);
+        margin-top: 8px;
+        width: fit-content;
 
         svg {
             width: 16px;
             height: 16px;
-            transition: transform 0.2s ease;
         }
 
-        &:hover svg {
-            transform: translateX(3px);
+        &:active {
+            transform: scale(0.98);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--textaccent-colour);
+            outline-offset: 2px;
         }
 
         &--primary {
@@ -303,30 +212,19 @@
             border: none;
 
             &:hover {
-                opacity: 0.82;
-                transform: translateY(-2px);
-            }
-
-            &:focus-visible {
-                outline: 2px solid var(--textaccent-colour);
-                outline-offset: 3px;
+                opacity: 0.88;
             }
         }
 
         &--ghost {
             background: transparent;
             color: var(--text-colour);
-            border: 1px solid rgba(127, 127, 127, 0.3);
+            border: 1px solid var(--secondary-colour);
+            margin-top: 0;
 
             &:hover {
-                background: rgba(127, 127, 127, 0.08);
-                border-color: rgba(127, 127, 127, 0.55);
-                transform: translateY(-2px);
-            }
-
-            &:focus-visible {
-                outline: 2px solid var(--textaccent-colour);
-                outline-offset: 3px;
+                background: var(--indent-colour);
+                border-color: var(--textmuted-colour);
             }
         }
     }
@@ -339,14 +237,6 @@
             transition: none;
             opacity: 1;
             transform: none;
-        }
-
-        .proj-card-inner {
-            transition: none;
-        }
-
-        .proj-btn svg {
-            transition: none;
         }
     }
 }

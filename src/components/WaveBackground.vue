@@ -17,7 +17,10 @@ export default {
         this._bounding = null
         this._mouse   = { x: -10, y: 0, lx: 0, ly: 0, sx: 0, sy: 0, v: 0, vs: 0, a: 0, set: false }
 
-        this._onResize    = () => { this._setSize(); this._setLines() }
+        // reduced motion: draw one still frame instead of the animation loop
+        this._still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+        this._onResize    = () => { this._setSize(); this._setLines(); if (this._still) this._tick(0) }
         this._onMouseMove = (e) => this._updateMouse(e.pageX, e.pageY)
         this._onTouch     = (e) => { e.preventDefault(); this._updateMouse(e.touches[0].clientX, e.touches[0].clientY) }
 
@@ -29,8 +32,20 @@ export default {
         this.$el.addEventListener('touchmove', this._onTouch, { passive: false })
 
         this._rafId = requestAnimationFrame(this._tick)
+
+        // pause the loop while the hero is paged out of view
+        this._observer = new IntersectionObserver(([entry]) => {
+            if (!entry.isIntersecting) {
+                cancelAnimationFrame(this._rafId)
+                this._rafId = null
+            } else if (!this._rafId && !this._still) {
+                this._rafId = requestAnimationFrame(this._tick)
+            }
+        })
+        this._observer.observe(this.$el)
     },
     beforeUnmount() {
+        this._observer.disconnect()
         if (this._rafId) cancelAnimationFrame(this._rafId)
         window.removeEventListener('resize',    this._onResize)
         window.removeEventListener('mousemove', this._onMouseMove)
@@ -157,7 +172,7 @@ export default {
 
             this._movePoints(time)
             this._drawLines()
-            this._rafId = requestAnimationFrame(this._tick)
+            if (!this._still) this._rafId = requestAnimationFrame(this._tick)
         },
     },
 }

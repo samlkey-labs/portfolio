@@ -1,15 +1,13 @@
 <template>
   <div>
-    <div class="main" id="top">
-      <div class="content">
-        <div class="sections-wrapper" ref="sectionsWrapper">
-          <Home></Home>
-          <AboutMe></AboutMe>
-          <Languages></Languages>
-          <Projects></Projects>
-          <Contact></Contact>
-          <Footer></Footer>
-        </div>
+    <div class="content">
+      <div class="sections-wrapper" ref="sectionsWrapper">
+        <Home></Home>
+        <AboutMe></AboutMe>
+        <Languages></Languages>
+        <Projects></Projects>
+        <Contact></Contact>
+        <Footer></Footer>
       </div>
     </div>
 
@@ -26,12 +24,6 @@
       ></button>
     </nav>
 
-    <!-- Scroll hint (only on first page) -->
-    <div class="scroll-hint" :class="{ hidden: currentPage !== 0 }" aria-hidden="true">
-      <span>Scroll</span>
-      <div class="scroll-hint-arrow"></div>
-    </div>
-
     <ScrollBar ref="scrollBar" @navigate="handleNavigate"></ScrollBar>
   </div>
 </template>
@@ -44,12 +36,9 @@
   import ScrollBar from './ScrollBar.vue';
   import Languages from './Languages.vue';
   import Projects from './Projects.vue'
-  import { BANNER_CONTENT } from '../static/constants'
-
-  document.title = "Sam Key's Resume"
 
   export default {
-    name: 'App',
+    name: 'Landing',
     components: {
       Footer,
       Home,
@@ -66,14 +55,10 @@
       }
     },
     methods: {
-      showConsoleBanner: async function() {
-        let ascii = await import('raw-loader!../static/cat.txt').then(m => m.default)
-        console.log(ascii + BANNER_CONTENT);
-      },
       handleNavigate(index) {
         const wrapper = this.$refs.sectionsWrapper;
         if (wrapper) {
-          wrapper.style.transform = `translateY(-${index * 100}vh)`;
+          wrapper.style.transform = `translateY(-${index * 100}dvh)`;
           this.currentPage = index;
         }
       },

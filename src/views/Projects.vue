@@ -8,7 +8,7 @@
             <!-- Header row -->
             <div class="proj-header">
               <div class="proj-header-left">
-                <span class="proj-eyebrow">My Work</span>
+                <h1 class="proj-page-title">Projects</h1>
               </div>
               <div class="proj-header-actions">
                 <a
@@ -30,8 +30,8 @@
                   </svg>
                   GitHub
                 </a>
-                <a
-                  href="/"
+                <RouterLink
+                  to="/"
                   class="proj-hero-btn proj-hero-btn--ghost"
                   aria-label="Back to portfolio"
                 >
@@ -48,7 +48,7 @@
                     />
                   </svg>
                   Portfolio
-                </a>
+                </RouterLink>
               </div>
             </div>
 
@@ -59,7 +59,7 @@
                 :key="project.title"
                 class="proj-card"
                 :class="{ 'is-visible': revealed }"
-                :style="{ transitionDelay: i * 0.1 + 's' }"
+                :style="{ transitionDelay: i * 0.05 + 's' }"
               >
                 <div class="proj-card-img-wrap">
                   <img
@@ -81,7 +81,7 @@
                       rel="noopener noreferrer"
                       class="proj-btn proj-btn--primary"
                     >
-                      View App
+                      {{ project.liveLabel || "Open app" }}
                       <svg
                         xmlns="http://www.w3.org/2000/svg"
                         viewBox="0 0 20 20"
@@ -154,9 +154,21 @@ export default {
       isMobile: false,
       projects: [
         {
+          title: "navi-homepage",
+          description:
+            "A self-hosted start page with a clock, local weather, a stock watchlist and live server stats from Glances, shipped as a Docker image.",
+          image: require("@/assets/img-desktop/navi.webp"),
+          mobileImage: require("@/assets/img-desktop/navi.webp"),
+          tags: ["Docker", "Glances"],
+          liveHref: "https://hub.docker.com/r/watap0n/navi-homepage",
+          liveLabel: "Docker Hub",
+          githubHref: "https://github.com/samlkey-labs/navi-homepage",
+          displayUrl: "hub.docker.com/r/watap0n/navi-homepage",
+        },
+        {
           title: "Wordle Clone App",
           description:
-            "A faithful recreation of the viral word-guessing game built with React. Includes full game logic, colour-coded feedback, and keyboard support.",
+            "A Wordle-style word-guessing game built with React, with full game logic, colour-coded feedback and keyboard support.",
           image: require("@/assets/img-desktop/WordleCap.webp"),
           mobileImage: require("@/assets/img-mobile/WordleCap.webp"),
           tags: ["React", "JavaScript"],
@@ -167,7 +179,7 @@ export default {
         {
           title: "OSRS Combat Level Guesser",
           description:
-            "A higher/lower guessing game built around Old School RuneScape monsters, with a React frontend, Express.js backend, and live OSRS wiki data.",
+            "A higher/lower guessing game built around Old School RuneScape monsters, with a React frontend, an Express.js backend and live OSRS wiki data.",
           image: require("@/assets/img-desktop/gameScreenshot.webp"),
           mobileImage: require("@/assets/img-mobile/mobhighlow_mobile.webp"),
           tags: ["React", "Express.js", "JavaScript"],
@@ -207,7 +219,7 @@ export default {
     handleNavigate(index) {
       const wrapper = this.$refs.sectionsWrapper;
       if (wrapper) {
-        wrapper.style.transform = `translateY(-${index * 100}vh)`;
+        wrapper.style.transform = `translateY(-${index * 100}dvh)`;
       }
     },
     onGridScroll() {

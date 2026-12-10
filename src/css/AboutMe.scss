@@ -1,31 +1,20 @@
 @import 'mixins';
 
 // ============================================
-// Variables
-// ============================================
-$terminal-bg:     #0C0C0C;
-$terminal-header: #2B2B2B;
-$terminal-border: #1A1A1A;
-$terminal-text:   #CCCCCC;
-$prompt-green:    #22C55E;
-$key-blue:        #7B9FD4;
-$divider-color:   #374151;
-
-// ============================================
 // Main Section
 // ============================================
 .aboutMe {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     background-color: var(--primary-colour);
     color: var(--text-colour);
 
     @include mobile {
-        height: 100vh;
-        padding: 0 1.5rem;
+        height: 100dvh;
+        padding: 0 24px;
     }
 }
 
@@ -36,13 +25,13 @@ $divider-color:   #374151;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10rem;
+    gap: 128px;
     width: 88vw;
     max-width: 1300px;
 
     @include mobile {
         flex-direction: column;
-        gap: 2.5rem;
+        gap: 40px;
         width: 100%;
     }
 }
@@ -54,62 +43,52 @@ $divider-color:   #374151;
     flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 1.25rem;
+    gap: 20px;
 
     @include mobile {
         align-items: center;
         text-align: center;
-        gap: 0.6rem;
+        gap: 12px;
         flex: none;
     }
 }
 
-.about-eyebrow {
-    font-size: 0.8rem;
-    font-family: 'ClashDisplay-Semibold', 'ClashDisplay-Variable', sans-serif;
-    font-weight: 600;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--textaccent-colour);
-    opacity: 0.9;
-}
-
 .aboutMeTitle {
-    font-size: clamp(3.2rem, 5.5vw, 5.5rem);
+    font-size: clamp(52px, 5.5vw, 88px);
     line-height: 1.05;
     margin: 0;
-    font-family: 'ClashDisplay-Bold', 'ClashDisplay-Variable', sans-serif;
-    font-weight: 700;
+    font-family: var(--font-display);
+    font-weight: 500;
     letter-spacing: -0.02em;
     color: var(--text-colour);
 
     @include mobile {
-        font-size: 2.4rem;
+        font-size: 40px;
     }
 }
 
 .left-content {
-    font-size: clamp(1rem, 1.5vw, 1.2rem);
-    line-height: 1.7;
+    font-size: 18px;
+    line-height: 1.6;
     color: var(--textfade-colour);
-    max-width: 38ch;
+    max-width: 40ch;
     margin: 0;
-    font-weight: 300;
+    font-weight: 400;
 
     @include mobile {
         max-width: 100%;
-        font-size: 0.85rem;
+        font-size: 15px;
     }
 }
 
 // ============================================
-// Skill Tags
+// Skill Tags: quiet mono text, not pills
 // ============================================
 .skill-tags {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.5rem;
-    margin-top: 0.25rem;
+    gap: 8px;
+    margin-top: 4px;
 
     @include mobile {
         justify-content: center;
@@ -118,21 +97,12 @@ $divider-color:   #374151;
 
 .tag {
     display: inline-block;
-    padding: 0.3rem 0.75rem;
-    border-radius: 4px;
-    font-size: 0.78rem;
-    font-family: 'ClashDisplay-Medium', 'ClashDisplay-Variable', sans-serif;
-    font-weight: 500;
-    letter-spacing: 0.04em;
-    background-color: var(--indent-colour);
-    color: var(--textaccent-colour);
-    border: 1px solid var(--secondary-colour);
-    transition: background-color 0.2s ease, border-color 0.2s ease;
-
-    &:hover {
-        background-color: var(--secondary-colour);
-        border-color: var(--textaccent-colour);
-    }
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--textfade-colour);
+    border: 1px solid var(--hairline);
 }
 
 // ============================================
@@ -156,80 +126,69 @@ $divider-color:   #374151;
 .terminal {
     width: 100%;
     max-width: 560px;
-    border-radius: 10px;
+    border-radius: 8px;
     overflow: hidden;
     box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.06),
-        0 20px 50px rgba(0, 0, 0, 0.45),
-        0 4px 16px rgba(0, 0, 0, 0.3);
-    font-family: 'Consolas', 'Courier New', 'Menlo', monospace;
+        0 0 0 1px var(--term-edge),
+        0 24px 48px var(--shadow);
+    font-family: var(--mono);
 
     @include mobile {
         max-width: 100%;
-        border-radius: 7px;
     }
 }
 
-// ── Header ──────────────────────────────────
+// ── Header: a Windows console title bar ─────
 .terminal-header {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    padding: 0.6rem 1rem;
-    background: $terminal-header;
-    border-bottom: 1px solid $terminal-border;
+    gap: 8px;
+    padding: 8px 16px;
+    background: var(--term-header);
+    border-bottom: 1px solid var(--term-border);
     user-select: none;
 
     @include mobile {
-        padding: 0.45rem 0.75rem;
+        padding: 8px 12px;
     }
-}
-
-.terminal-dots {
-    display: flex;
-    gap: 6px;
-    flex-shrink: 0;
-}
-
-.dot {
-    width: 12px;
-    height: 12px;
-    border-radius: 50%;
-
-    &--red    { background: #FF5F57; }
-    &--yellow { background: #FEBC2E; }
-    &--green  { background: #28C840; }
 }
 
 .terminal-title {
     flex: 1;
-    text-align: center;
-    color: #9CA3AF;
-    font-size: 0.72rem;
-    letter-spacing: 0.05em;
+    color: var(--term-dim);
+    font-size: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
-.terminal-header-spacer {
-    width: 42px;
+.terminal-controls {
+    color: var(--term-controls);
+    font-size: 12px;
     flex-shrink: 0;
 }
 
 // ── Body ────────────────────────────────────
 .terminal-body {
-    background: $terminal-bg;
-    padding: 1.25rem 1.5rem 1.5rem;
+    &:focus-visible {
+        outline: 2px solid var(--textaccent-colour);
+        outline-offset: -2px;
+    }
+
+    background: var(--term-bg);
+    padding: 20px 24px 24px;
     min-height: 300px;
-    color: $terminal-text;
-    font-size: 0.9rem;
+    color: var(--term-text);
+    font-size: 14px;
     line-height: 1.65;
     overflow-x: auto;
 
     @include mobile {
-        padding: 0.75rem 1rem;
+        padding: 12px 16px;
         min-height: 0;
         max-height: 200px;
         overflow: hidden;
-        font-size: 0.72rem;
+        font-size: 12px;
         line-height: 1.55;
     }
 }
@@ -238,70 +197,64 @@ $divider-color:   #374151;
 .terminal-line {
     display: flex;
     align-items: baseline;
-    gap: 0.4rem;
+    gap: 6px;
     white-space: nowrap;
 }
 
 .prompt {
-    color: $prompt-green;
+    color: var(--term-prompt);
     flex-shrink: 0;
-    font-weight: 600;
 }
 
 .command {
-    color: #E5E7EB;
+    color: var(--term-bright);
 }
 
 .cursor {
-    color: #E5E7EB;
+    color: var(--term-bright);
     line-height: 1;
 }
 
 // ── Output lines ────────────────────────────
 .terminal-output {
-    margin-top: 0.15rem;
+    margin-top: 2px;
 }
 
 .output-line {
-    opacity: 0;
-    transform: translateY(3px);
-    transition: opacity 0.18s ease, transform 0.18s ease;
+    transition: opacity var(--fast) var(--ease);
     white-space: pre;
 
-    &.visible {
-        opacity: 1;
-        transform: translateY(0);
+    :root.js &:not(.visible) {
+        opacity: 0;
     }
 }
 
 .line-header {
-    color: #F1F5F9;
-    font-weight: 700;
-    letter-spacing: 0.03em;
+    color: var(--term-heading);
 }
 
 .divider-text {
-    color: $divider-color;
+    color: var(--term-rule);
 }
 
 .line-key {
-    color: $key-blue;
+    color: var(--term-key);
 }
 
 .line-sep {
-    color: $divider-color;
-    margin: 0 0.45rem;
+    color: var(--term-rule);
+    margin: 0 8px;
 }
 
 .line-value {
-    color: $terminal-text;
+    color: var(--term-text);
 }
 
 .new-prompt {
-    margin-top: 0.1rem;
+    margin-top: 2px;
 }
 
-// ── Blink animation ─────────────────────────
+// ── Blink: the live prompt is the one thing allowed to loop ──
 @keyframes blink {
     0%, 100% { opacity: 1; }
     50%       { opacity: 0; }

@@ -41,7 +41,7 @@
     cursor: pointer;
     padding: 0;
     border-radius: 8px;
-    transition: background 0.2s ease;
+    transition: background-color var(--fast) var(--ease);
     flex-shrink: 0;
 
     &:hover {
@@ -49,7 +49,7 @@
     }
 
     &:focus-visible {
-        outline: 2px solid #4F6FBF;
+        outline: 2px solid var(--textaccent-colour);
         outline-offset: 2px;
     }
 }
@@ -60,7 +60,7 @@
     background: var(--text-colour);
     border-radius: 2px;
     transition:
-        transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+        transform 0.35s var(--ease),
         opacity   0.25s ease;
     transform-origin: center;
     pointer-events: none;
@@ -71,4 +71,10 @@
     .burger-line:nth-child(1) { transform: translateY(8px) rotate(45deg); }
     .burger-line:nth-child(2) { opacity: 0; transform: scaleX(0); }
     .burger-line:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .burger-line {
+        transition: none;
+    }
 }
